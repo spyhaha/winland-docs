@@ -16,6 +16,12 @@
 - **[ГОТОВЫЙ ШАБЛОН `AGENTS.md` (Максимальная экономия токенов Codex)](docs/23_development_roadmap/AGENTS_TEMPLATE_FOR_WINDOWS_CODEX.md)**
 - **[Архитектура кодовой базы `Windows + Rust + Code-First Unity 6`](docs/12_engine_architecture/SPEC_WINDOWS_RUST_UNITY6_CODE_ARCHITECTURE.md)**
 
+### Промышленные инженерные спецификации (Побайтовые контракты, БД и точные таблицы чисел)
+- **[HARD SPEC: 14 фаз серверного тика (`50 мс`), 32-байтный `SoldierSlot` и C-ABI контракт `planet_gen.dll`](docs/12_engine_architecture/HARD_SPEC_SERVER_TICK_AND_FFI_CONTRACT.md)**
+- **[HARD SPEC: Побайтовый сетевой протокол, все `OpCode 0x0101..0x020F`, Rate-Limits и коды ошибок](docs/13_network_architecture/HARD_SPEC_WIRE_PROTOCOL_OPCODES_AND_ERRORS.md)**
+- **[HARD SPEC: Поколоночная схема 9 таблиц `PostgreSQL 17` и атомарный формат `world_save.bin`](docs/14_backend_and_infrastructure/HARD_SPEC_POSTGRES_SCHEMA_AND_BINARY_BLOBS.md)**
+- **[HARD SPEC: Все точные формулы, габариты/HP/стоимость 27 зданий и боевые статы всех войск/кораблей/осадных машин](docs/26_data_architecture_and_telemetry/HARD_SPEC_BALANCE_NUMBERS_BUILDINGS_UNITS_COMBAT.md)**
+
 ### Ключевые надсистемные реестры
 - [Реестр утверждённых и предложенных решений (`ADR`)](docs/_meta/DECISION_REGISTRY.md)
 - [Реестр канона мира](docs/_meta/CANON_REGISTRY.md)
