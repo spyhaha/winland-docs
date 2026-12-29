@@ -10,3 +10,4 @@
 
 ## Документы раздела
 - [`SPEC_SYS_ECO_001_settlement_progression_and_trade_caravans.md`](SPEC_SYS_ECO_001_settlement_progression_and_trade_caravans.md) — **Полная 24-пунктная спецификация:** усложнённая 6-ступенчатая последовательность развития поселения, производственные цепочки и междержавная караванная торговля.
+- [`SPEC_SYS_TEC_001_technology_tree_and_settlement_specializations.md`](SPEC_SYS_TEC_001_technology_tree_and_settlement_specializations.md) — **Полная 24-пунктная спецификация:** масштабное до-пороховое Дерево Технологий Державы (6 ветвей × 4 эпохи), 6 типов специализации поселений и система Бартер + Чеканка серебряной монеты.

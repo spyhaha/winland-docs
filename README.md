@@ -30,7 +30,11 @@
 - **[Державы игроков, геометрическая территория, законы границ/пошлин и Альянсы (`SYS-POL-001`)](docs/06_factions_and_military/SPEC_SYS_POL_001_polities_geometric_territory_and_alliances.md)**
 - **[Сверхмасштабируемые дивизии (100 000+ юнитов) и локальная RTS-камера (`SYS-ARM-001`)](docs/06_factions_and_military/SPEC_SYS_ARM_001_mass_divisions_and_rts_command.md)**
 - **[6-ступенчатое развитие поселения и караванная торговля (`SYS-ECO-001`)](docs/08_economy_and_crafting/SPEC_SYS_ECO_001_settlement_progression_and_trade_caravans.md)**
+- **[Огромное до-пороховое Дерево Технологий (6 ветвей × 4 эпохи), Типы специализации поселений и Бартер/Монета (`SYS-TEC-001`)](docs/08_economy_and_crafting/SPEC_SYS_TEC_001_technology_tree_and_settlement_specializations.md)**
+- **[Пристани, Верфи, Торговый/Транспортный/Военный Флот, Мосты и Коневодство (`SYS-NAV-001`)](docs/04_vehicles_and_transport/SPEC_SYS_NAV_001_ships_shipyards_bridges_and_cavalry_mounts.md)**
+- **[Первая минута игры, Демография, Возрождение после потери городов и 5 базовых навыков Правителя (`SYS-CHR/POP-001`)](docs/05_character_systems/SPEC_SYS_CHR_POP_001_starter_spawn_demography_exile_and_ruler_skills.md)**
 - **[Единая система боя, юнит Правителя, круглосуточные 24/7 осады и дикий PvE-мир (`SYS-CMB-001 / SYS-SIG-001`)](docs/03_combat_systems/SPEC_SYS_CMB_SIG_001_unified_combat_24x7_sieges_and_wild_pve.md)**
 - **[Сетевой протокол `Rust ↔ Unity 6`, мост `planet_gen.dll` и схема БД `PostgreSQL` (`SYS-NET-001 / SYS-PER-001`)](docs/13_network_architecture/SPEC_SYS_NET_PER_001_rust_unity_protocol_and_persistence.md)**
+- **[Полная раскладка всех 8 экранов интерфейса на `Unity 6 UI Toolkit` (`SYS-UI-001`)](docs/18_ui_and_ux/SPEC_UI_UX_001_rts_hud_strategic_screens_and_uitoolkit_layout.md)**
 - **[Расчёт ресурсов сервера (10 игроков), ПК разработки, сроков и запуск разработки](docs/23_development_roadmap/hardware_costs_timeline_and_dev_setup.md)**
 - **[Гид по реалистичным средневековым 3D-моделям и устройству клиента](docs/20_content_pipeline_and_tools/realistic_medieval_assets_and_preproduction_kit.md)**
