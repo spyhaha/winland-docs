@@ -11,7 +11,8 @@
 ## Главная точка входа в документацию
 
 - **[MASTER INDEX — Полная карта энциклопедии (`docs/MASTER_INDEX.md`)](docs/MASTER_INDEX.md)**
-- **[ПОШАГОВЫЙ ПЛЕЙБУК ДЛЯ ИИ НА WINDOWS (`TASK-01 .. TASK-30`)](docs/23_development_roadmap/AI_STEP_BY_STEP_BUILD_PLAYBOOK.md)**
+- **[ГАЙД ПЕРВОГО ИЗОЛИРОВАННОГО ЛОКАЛЬНОГО БИЛДА (`BUILD v0.1-LOCAL` на `127.0.0.1`)](docs/23_development_roadmap/FIRST_LOCAL_BUILD_GUIDE.md)**
+- **[ПОШАГОВЫЙ ПЛЕЙБУК ДЛЯ ИИ НА WINDOWS (`TASK-01 .. TASK-34`)](docs/23_development_roadmap/AI_STEP_BY_STEP_BUILD_PLAYBOOK.md)**
 - **[ГОТОВЫЙ ШАБЛОН `AGENTS.md` (Максимальная экономия токенов Codex)](docs/23_development_roadmap/AGENTS_TEMPLATE_FOR_WINDOWS_CODEX.md)**
 - **[Архитектура кодовой базы `Windows + Rust + Code-First Unity 6`](docs/12_engine_architecture/SPEC_WINDOWS_RUST_UNITY6_CODE_ARCHITECTURE.md)**
 
