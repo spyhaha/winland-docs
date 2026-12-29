@@ -1,9 +1,9 @@
 # MASTER DOCUMENT — ТЕХНИЧЕСКАЯ И ГЕЙМДИЗАЙНЕРСКАЯ ЭНЦИКЛОПЕДИЯ ПРОЕКТА
 
 **Жанр и формат:** Средневековая планетарная MMO-песочница: `Градостроение + RTS в реальном времени (Manor Lords + Kenshi)` с локальной RTS-камерой вокруг поселений и дивизий (режим от 1-го лица — опциональный модуль зрелищности боя; без FP-выживания)
-**Версия документации:** `v1.2.0 — POST-AUDIT PRODUCTION HARDENED BLUEPRINT`
-**Дата обновления:** `2026-12-29`
-**Статус фундамента:** Проведён полный геймдизайнерский и архитектурный аудит (`ADR-0001..0034`): устранены все байтовые и междокументные коллизии, добавлены промышленные спецификации полевого снабжения/обозов, конечного боезапаса, внутренней логистики и дорог, экологии ресурсов по логике *Manor Lords*, 24-часового щита новых/возрождённых Держав, протокола начала войны и режимов разорения/оккупации городов.
+**Версия документации:** `v1.3.0 — LIVING GAME BOOK, VISUAL BLUEPRINT & PROGRESSIVE EVOLUTION`
+**Дата обновления:** `2026-12-30`
+**Статус фундамента:** Закреплена конституция Книги-Чертежа (`DOCUMENTATION_STYLE_GUIDE.md`): удалены все рассуждения об отвергнутых вариантах, добавлен подробный визуальный чертёж каждого элемента игры (`VISUAL_BLUEPRINT`), внедрена лента последовательной эволюции логических структур `docs/_evolution/EVO-XXXX` со свободой кодовой реализации для ИИ на ПК.
 
 ---
 
@@ -12,6 +12,8 @@
 Единый источник истины по принятым решениям, терминам, сущностям, системам и канону мира. Любое изменение тематических разделов обязано синхронизироваться с этими реестрами:
 
 - [Реестр архитектурных и продуктовых решений (ADR)](_meta/DECISION_REGISTRY.md)
+- **[Руководство и стиль ведения документации (`DOCUMENTATION_STYLE_GUIDE.md`)](_meta/DOCUMENTATION_STYLE_GUIDE.md)**
+- **[Лента эволюции логических структур для ИИ на ПК (`_evolution/`)](_evolution/README.md)**
 - [Реестр канона вселенной и сеттинга](_meta/CANON_REGISTRY.md)
 - [Единый каталог систем и подсистем (`SYS-*`)](_meta/SYSTEM_CATALOG.md)
 - [Единый каталог игровых сущностей (`ENT-*`)](_meta/ENTITY_CATALOG.md)
@@ -22,6 +24,7 @@
 
 ### Стандарты и шаблоны (`_templates/`)
 - [Шаблон спецификации системы (15 пунктов + 3 уровня симуляции A/B/C)](_templates/TEMPLATE_SYSTEM_SPEC.md)
+- [Шаблон пакета эволюции структур (`EVO-XXXX`)](_templates/TEMPLATE_EVOLUTION_DELTA.md)
 - [Шаблон записи решения (ADR)](_templates/TEMPLATE_ADR.md)
 - [Шаблон разбора новой идеи (13 разделов)](_templates/TEMPLATE_IDEA_BREAKDOWN.md)
 - [Шаблон записи лора и проверки канона](_templates/TEMPLATE_LORE_ENTRY.md)
@@ -56,7 +59,7 @@
 | **[13 — Network Architecture](13_network_architecture/README.md)** | Бинарный протокол `Rust ↔ Unity 6`, C-ABI мост `planet_gen.dll`, 6 категорий трафика и 8 таблиц `PostgreSQL` | **[24-п. Спецификация Сети и БД SYS-NET/PER-001](13_network_architecture/SPEC_SYS_NET_PER_001_rust_unity_protocol_and_persistence.md)** | `SPEC_APPROVED` |
 | **[14 — Backend & Infrastructure](14_backend_and_infrastructure/README.md)** | Поколоночная схема 9 таблиц `PostgreSQL 17`, индексы, формат `world_save.bin` и защита от повреждения сейвов | **[HARD SPEC: Схема БД и бинарных блобов](14_backend_and_infrastructure/HARD_SPEC_POSTGRES_SCHEMA_AND_BINARY_BLOBS.md)** | `PRODUCTION_READY` |
 | **[15 — Physics & Simulation](15_physics_and_simulation/README.md)** | Хитбоксы ближнего боя, стрелы/осадные снаряды, модульные обрушения укреплений, коллизии плотных строев | [Индекс физики](15_physics_and_simulation/README.md) | `CONCEPT` |
-| **[16 — Graphics & Rendering](16_graphics_and_rendering/README.md)** | Сравнение визуальных стилей (9 критериев), модульный PBR-реализм, независимость правил от графики, рендер строев | [Сравнение стилей и пайплайн рендера](16_graphics_and_rendering/visual_style_comparison_and_pipeline.md) | `SPEC_DRAFT` |
+| **[16 — Graphics & Rendering](16_graphics_and_rendering/README.md)** | **Полный визуальный чертёж игры:** 3 эшелона камеры, биомы/сезоны, стадии стройки/проломов, границы Держав, строй и флот | **[Полный Визуальный Чертёж Игры](16_graphics_and_rendering/VISUAL_BLUEPRINT_WORLD_CITIES_ARMIES_AND_EFFECTS.md)** | `PRODUCTION_READY` |
 | **[17 — Audio](17_audio/README.md)** | Звуковая картина средневекового боя, лязг строя, акустика залов замка, масштабирование звука между 1P и RTS-камерой | [Индекс аудиосистемы](17_audio/README.md) | `CONCEPT` |
 | **[18 — UI & UX](18_ui_and_ux/README.md)** | Полная раскладка всех 8 экранов и панелей RTS/Стратегии на `Unity 6 UI Toolkit (.uxml/.uss)` | **[Спецификация всех экранов и HUD SYS-UI-001](18_ui_and_ux/SPEC_UI_UX_001_rts_hud_strategic_screens_and_uitoolkit_layout.md)** | `SPEC_APPROVED` |
 | **[19 — Security & Anti-Cheat](19_security_and_anticheat/README.md)** | Защита от дюпа предметов, серверная проверка ударов/приказов, фильтрация тумана войны в RTS-режиме (Anti-MapHack) | [Индекс безопасности](19_security_and_anticheat/README.md) | `CONCEPT` |

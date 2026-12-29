@@ -11,6 +11,9 @@
 ## Главная точка входа в документацию
 
 - **[MASTER INDEX — Полная карта энциклопедии (`docs/MASTER_INDEX.md`)](docs/MASTER_INDEX.md)**
+- **[КОНСТИТУЦИЯ И РУКОВОДСТВО ПО ДОКУМЕНТАЦИИ (`DOCUMENTATION_STYLE_GUIDE.md`)](docs/_meta/DOCUMENTATION_STYLE_GUIDE.md)**
+- **[ЛЕНТА ЭВОЛЮЦИИ ЛОГИЧЕСКИХ СТРУКТУР ДЛЯ ИИ НА ПК (`docs/_evolution/`)](docs/_evolution/README.md)**
+- **[ПОЛНЫЙ ВИЗУАЛЬНЫЙ ЧЕРТЁЖ ВСЕХ ЭЛЕМЕНТОВ ИГРЫ (`VISUAL_BLUEPRINT`)](docs/16_graphics_and_rendering/VISUAL_BLUEPRINT_WORLD_CITIES_ARMIES_AND_EFFECTS.md)**
 - **[ГАЙД ПЕРВОГО ИЗОЛИРОВАННОГО ЛОКАЛЬНОГО БИЛДА (`BUILD v0.1-LOCAL` на `127.0.0.1`)](docs/23_development_roadmap/FIRST_LOCAL_BUILD_GUIDE.md)**
 - **[ПОШАГОВЫЙ ПЛЕЙБУК ДЛЯ ИИ НА WINDOWS (`TASK-01 .. TASK-34`)](docs/23_development_roadmap/AI_STEP_BY_STEP_BUILD_PLAYBOOK.md)**
 - **[ГОТОВЫЙ ШАБЛОН `AGENTS.md` (Максимальная экономия токенов Codex)](docs/23_development_roadmap/AGENTS_TEMPLATE_FOR_WINDOWS_CODEX.md)**

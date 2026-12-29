@@ -156,7 +156,7 @@
 - **Проверка готовности:** Два запущенных окна клиента Unity заходят на один локальный Rust-сервер и видят границы Держав друг друга на стратегической карте.
 
 #### `TASK-21` — GPU-рендеринг десятков тысяч солдат, жителей, караванов и Правителя (`CrowdRender`)
-- **Читать документацию:** `docs/16_graphics_and_rendering/visual_style_comparison_and_pipeline.md`, `docs/06_factions_and_military/SPEC_SYS_ARM_001_mass_divisions_and_rts_command.md` (раздел 16)
+- **Читать документацию:** `docs/16_graphics_and_rendering/VISUAL_BLUEPRINT_WORLD_CITIES_ARMIES_AND_EFFECTS.md`, `docs/06_factions_and_military/SPEC_SYS_ARM_001_mass_divisions_and_rts_command.md` (раздел 16)
 - **Что сделать:** Реализовать в `CrowdRender/` отрисовку строев дивизий (по битовой маске живых слотов и рельефу), жителей поселения, повозок караванов, разбойников и выделенного знаменем юнита Правителя через `RenderMeshIndirect` с шейдерной окраской в цвета Державы и интерполяцией движения `20 Гц → 60+ FPS`.
 - **Проверка готовности:** Тестовая сцена с 10 000 видимых бойцов в 80 дивизиях выдаёт стабильные `60+ FPS` без создания тысяч `GameObject`.
 
