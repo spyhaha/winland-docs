@@ -1,0 +1,74 @@
+# MASTER DOCUMENT — ТЕХНИЧЕСКАЯ И ГЕЙМДИЗАЙНЕРСКАЯ ЭНЦИКЛОПЕДИЯ ПРОЕКТА
+
+**Жанр и формат:** Средневековая планетарная MMO-песочница: `Градостроение + RTS в реальном времени (Manor Lords + Kenshi)` с локальной RTS-камерой вокруг поселений и дивизий (режим от 1-го лица — опциональный модуль зрелищности боя; без FP-выживания)
+**Версия документации:** `v0.5.0`
+**Дата обновления:** `2026-12-29`
+**Статус фундамента:** Технологический стек (`Rust Server + PostgreSQL` + `Unity 6 LTS URP PBR Client`) и архитектура геометрических территорий Держав официально **УТВЕРЖДЕНЫ** владельцем проекта (`ADR-0013`, `ADR-0017`, `ADR-0019`).
+
+---
+
+## 1. НАДСИСТЕМНЫЕ РЕЕСТРЫ УПРАВЛЕНИЯ (`_meta/`)
+
+Единый источник истины по принятым решениям, терминам, сущностям, системам и канону мира. Любое изменение тематических разделов обязано синхронизироваться с этими реестрами:
+
+- [Реестр архитектурных и продуктовых решений (ADR)](_meta/DECISION_REGISTRY.md)
+- [Реестр канона вселенной и сеттинга](_meta/CANON_REGISTRY.md)
+- [Единый каталог систем и подсистем (`SYS-*`)](_meta/SYSTEM_CATALOG.md)
+- [Единый каталог игровых сущностей (`ENT-*`)](_meta/ENTITY_CATALOG.md)
+- [Матрица межсистемных зависимостей и инвариантов](_meta/SYSTEM_DEPENDENCY_MATRIX.md)
+- [Канонический глоссарий терминов](_meta/GLOSSARY.md)
+- [Реестр открытых вопросов (`Q-*`)](_meta/OPEN_QUESTIONS.md)
+- [Журнал изменений документации (`CHANGELOG`)](_meta/CHANGELOG.md)
+
+### Стандарты и шаблоны (`_templates/`)
+- [Шаблон спецификации системы (15 пунктов + 3 уровня симуляции A/B/C)](_templates/TEMPLATE_SYSTEM_SPEC.md)
+- [Шаблон записи решения (ADR)](_templates/TEMPLATE_ADR.md)
+- [Шаблон разбора новой идеи (13 разделов)](_templates/TEMPLATE_IDEA_BREAKDOWN.md)
+- [Шаблон записи лора и проверки канона](_templates/TEMPLATE_LORE_ENTRY.md)
+
+---
+
+## 2. КАРТА РАЗДЕЛОВ MASTER DOCUMENT (`00–27`)
+
+### Контур I. Фундамент, Геймдизайн, Мир и Игровые Системы
+
+| Раздел | Назначение в рамках средневековой планетарной MMO | Ключевые документы | Статус |
+| :--- | :--- | :--- | :--- |
+| **[00 — Project Foundation](00_project_foundation/README.md)** | Видение игры, неизменяемые принципы, 3 уровня симуляции мира (`A/B/C`), технологический стек | [Видение и столпы](00_project_foundation/vision_and_pillars.md), [Три уровня симуляции A/B/C](00_project_foundation/simulation_tiers_abc.md), [Технологический стек (15 критериев)](00_project_foundation/tech_stack_research.md) | `SPEC_DRAFT` |
+| **[01 — Game Design](01_game_design/README.md)** | RTS-камера вокруг поселений и дивизий, старт основателя (*Kenshi*), опциональное 1-е лицо, смерть с потерей лута | [RTS-управление, якоря камеры и правила лидера](01_game_design/hybrid_control_and_character_rules.md) | `SPEC_DRAFT` |
+| **[02 — World Design](02_world_design/README.md)** | Процедурная планета по `Seed`, континенты с климатическими баффами/дебаффами, рандомный старт, `Seed + Delta` | [Планетарная генерация и стриминг](02_world_design/planetary_generation_and_streaming.md), **[24-п. Спецификация SYS-WLD-001](02_world_design/SPEC_SYS_WLD_001_planet_continents_biomes_and_spawn.md)** | `SPEC_DRAFT` |
+| **[03 — Combat Systems](03_combat_systems/README.md)** | Реалистичный средневековый ближний и дальний бой, доспехи, щиты, единая математика для `Level A` и `Level B/C` | [Индекс боевых систем](03_combat_systems/README.md) | `CONCEPT` |
+| **[04 — Vehicles & Transport](04_vehicles_and_transport/README.md)** | Средневековый транспорт и осадные машины: верховые лошади, повозки/обозы, корабли, тараны, требушеты, осадные башни | [Индекс транспорта и осадных машин](04_vehicles_and_transport/README.md) | `CONCEPT` |
+| **[05 — Character Systems](05_character_systems/README.md)** | Единая основа персонажа (игрок/житель/солдат), характеристики, навыки, экипировка, инвентарь (без голода и сна) | [Индекс систем персонажа](05_character_systems/README.md) | `CONCEPT` |
+| **[06 — Factions & Military](06_factions_and_military/README.md)** | Именные Державы со старта (`N` поселений), геометрическая территория по мощи и прямым, законы границ, Альянсы и массовые дивизии | **[24-п. Спецификация Держав и Территории SYS-POL-001](06_factions_and_military/SPEC_SYS_POL_001_polities_geometric_territory_and_alliances.md)**, **[24-п. Спецификация Дивизий SYS-ARM-001](06_factions_and_military/SPEC_SYS_ARM_001_mass_divisions_and_rts_command.md)** | `SPEC_DRAFT` |
+| **[07 — AI & NPC](07_ai_and_npc/README.md)** | Жители с физическими телами в `Level A`, профессии, рабочие задачи, ИИ формаций и масштабирование населения | [Индекс ИИ и населения](07_ai_and_npc/README.md) | `CONCEPT` |
+| **[08 — Economy & Crafting](08_economy_and_crafting/README.md)** | Усложнённая 6-ступенчатая прогрессия поселения, цепочки ресурсов, физические торговые караваны и таможенные пошлины | **[24-п. Спецификация Поселений и Торговли SYS-ECO-001](08_economy_and_crafting/SPEC_SYS_ECO_001_settlement_progression_and_trade_caravans.md)** | `SPEC_DRAFT` |
+| **[09 — Social & Multiplayer](09_social_and_multiplayer/README.md)** | Феодальные союзы, вассалитет, дипломатия игроков, торговые договоры, коммуникация и совместное командование | [Индекс социальных систем](09_social_and_multiplayer/README.md) | `CONCEPT` |
+| **[10 — Quests & Events](10_quests_and_events/README.md)** | Системные мировые события, сезонные и климатические явления, военные кампании, контракты между игроками | [Индекс событий и контрактов](10_quests_and_events/README.md) | `CONCEPT` |
+| **[11 — Lore & Narrative](11_lore_and_narrative/README.md)** | Средневековый мир, 11 опор лора под механики, отсутствие NPC-империй, варианты исторической завязки мира | [Фундамент лора и варианты завязки](11_lore_and_narrative/lore_foundation_and_variants.md) | `SPEC_DRAFT` |
+| **[25 — Fortifications & Structures](25_fortifications_and_structures/README.md)** | Поселения, поэтапное модульное строительство и разрушение, бесшовные замки с внутренней инфраструктурой без загрузок | [Модульное строительство и бесшовные замки](25_fortifications_and_structures/modular_buildings_and_seamless_castles.md) | `SPEC_DRAFT` |
+
+### Контур II. Движок, Сеть, Серверная Симуляция и Безопасность
+
+| Раздел | Назначение | Ключевые документы | Статус |
+| :--- | :--- | :--- | :--- |
+| **[12 — Engine Architecture](12_engine_architecture/README.md)** | Унифицированная модель сущностей, переключение уровней симуляции `A ↔ B ↔ C`, стриминг регионов и интерьеров | [Индекс архитектуры движка](12_engine_architecture/README.md) | `SPEC_DRAFT` |
+| **[13 — Network Architecture](13_network_architecture/README.md)** | Серверная авторитетность, 6 категорий сетевых данных, Interest Management, репликация формаций и бесшовных зон | [Индекс сетевой архитектуры](13_network_architecture/README.md) | `SPEC_DRAFT` |
+| **[14 — Backend & Infrastructure](14_backend_and_infrastructure/README.md)** | Кластер глобальной симуляции (`Level B/C`), эластичные серверы зон (`Level A`), БД дельт мира и реестр предметов | [Индекс бэкенда и хранения](14_backend_and_infrastructure/README.md) | `SPEC_DRAFT` |
+| **[15 — Physics & Simulation](15_physics_and_simulation/README.md)** | Хитбоксы ближнего боя, стрелы/осадные снаряды, модульные обрушения укреплений, коллизии плотных строев | [Индекс физики](15_physics_and_simulation/README.md) | `CONCEPT` |
+| **[16 — Graphics & Rendering](16_graphics_and_rendering/README.md)** | Сравнение визуальных стилей (9 критериев), модульный PBR-реализм, независимость правил от графики, рендер строев | [Сравнение стилей и пайплайн рендера](16_graphics_and_rendering/visual_style_comparison_and_pipeline.md) | `SPEC_DRAFT` |
+| **[17 — Audio](17_audio/README.md)** | Звуковая картина средневекового боя, лязг строя, акустика залов замка, масштабирование звука между 1P и RTS-камерой | [Индекс аудиосистемы](17_audio/README.md) | `CONCEPT` |
+| **[18 — UI & UX](18_ui_and_ux/README.md)** | Минималистичный интерфейс от 1-го лица, тактический интерфейс *Manor Lords*, управление поселением, дивизиями и картой | [Индекс UI и UX](18_ui_and_ux/README.md) | `CONCEPT` |
+| **[19 — Security & Anti-Cheat](19_security_and_anticheat/README.md)** | Защита от дюпа предметов, серверная проверка ударов/приказов, фильтрация тумана войны в RTS-режиме (Anti-MapHack) | [Индекс безопасности](19_security_and_anticheat/README.md) | `CONCEPT` |
+| **[26 — Data Architecture & Telemetry](26_data_architecture_and_telemetry/README.md)** | Концептуальная модель данных всего мира (5 классов данных), неизменность `EntityID` между `A/B/C`, телеметрия | [Концептуальная модель данных мира](26_data_architecture_and_telemetry/world_conceptual_data_model.md) | `SPEC_DRAFT` |
+
+### Контур III. Инструменты, Качество, Эксплуатация и Управление
+
+| Раздел | Назначение | Ключевые документы | Статус |
+| :--- | :--- | :--- | :--- |
+| **[20 — Content Pipeline & Tools](20_content_pipeline_and_tools/README.md)** | Откуда брать реалистичные средневековые 3D-модели/текстуры/анимации, модульный китбашинг и чек-лист старта разработки | **[Гид по средневековым моделям и старту клиента](20_content_pipeline_and_tools/realistic_medieval_assets_and_preproduction_kit.md)** | `SPEC_DRAFT` |
+| **[21 — Live Operations](21_live_operations/README.md)** | Администрирование постоянного мира, резервирование и восстановление регионов, миграции без потери построек | [Индекс эксплуатации](21_live_operations/README.md) | `CONCEPT` |
+| **[22 — Testing & Quality](22_testing_and_quality/README.md)** | 10 стресс-сценариев готовности систем и 7 автоматических тестов согласованности состояния мира | [Критерии готовности и тесты консистентности](22_testing_and_quality/state_consistency_and_readiness_criteria.md) | `SPEC_DRAFT` |
+| **[23 — Development Roadmap](23_development_roadmap/README.md)** | Расчёт ресурсов сервера (10 игроков) и ПК разработки, сроки, запуск ИИ-разработки, МТЭ и дорожная карта | **[Ресурсы сервера/ПК, сроки и запуск разработки](23_development_roadmap/hardware_costs_timeline_and_dev_setup.md)**, [МТЭ и дорожная карта](23_development_roadmap/roadmap_and_minimal_tech_experiment.md) | `SPEC_DRAFT` |
+| **[24 — Decisions (ADR)](24_decisions_adr/README.md)** | Полные карточки архитектурных и геймдизайнерских решений с обоснованием и альтернативами | [Пакет базовых решений ADR-0001..0014](24_decisions_adr/ADR_INITIAL_FOUNDATION.md) | `ACTIVE` |
+| **[27 — Localization & Accessibility](27_localization_and_accessibility/README.md)** | Многоязычность средневековой терминологии, читаемость тактических знаков и интерфейса | [Индекс локализации](27_localization_and_accessibility/README.md) | `CONCEPT` |
