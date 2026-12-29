@@ -1,6 +1,11 @@
-# ВЫБОР ИГРОВОГО ДВИЖКА И ТЕХНОЛОГИЧЕСКОГО СТЕКА (СРАВНЕНИЕ ПО 15 КРИТЕРИЯМ)
+# [АРХИВ ИССЛЕДОВАНИЯ — ЗАМЕНЕНО УТВЕРЖДЁННЫМИ `ADR-0013` И `ADR-0019`] ВЫБОР ИГРОВОГО ДВИЖКА И СТЕКА
 
-**Категория статуса:** `ПРЕДЛОЖЕНО` (`ADR-0013`)
+> **ВАЖНОЕ УВЕДОМЛЕНИЕ ДЛЯ РАЗРАБОТЧИКОВ И ИИ-АГЕНТОВ (`DEPRECATED RECOMMENDATION`):**
+> Данный файл сохранён как исторический сравнительный анализ движков раннего этапа (когда рассматривался обязательный режим от 1-го лица на сервере UE5).
+> **АКТУАЛЬНЫЙ УТВЕРЖДЁННЫЙ СТЕК ПРОЕКТА (`УТВЕРЖДЕНО` владельцем в `ADR-0013` и `ADR-0019`):**
+> - **Сервер (`Tier A + B + C`):** **100% нативный монолитный процесс на `Rust` БЕЗ 3D-движка на сервере** + `PostgreSQL 17` (или `LocalFileStorage` в локальном прототипе). Никаких Headless UE5 серверов и NATS-шин на старте!
+> - **Клиент:** **`Unity 6 LTS (URP Forward+ PBR, C#, Code-First, UI Toolkit, RenderMeshIndirect)`** + нативная библиотека `planet_gen.dll`.
+> Актуальную архитектуру кода читать в [`../12_engine_architecture/SPEC_WINDOWS_RUST_UNITY6_CODE_ARCHITECTURE.md`](../12_engine_architecture/SPEC_WINDOWS_RUST_UNITY6_CODE_ARCHITECTURE.md) и [`../12_engine_architecture/HARD_SPEC_SERVER_TICK_AND_FFI_CONTRACT.md`](../12_engine_architecture/HARD_SPEC_SERVER_TICK_AND_FFI_CONTRACT.md).
 **Связанные разделы:** `# 00`, `# 12`, `# 13`, `# 14`, `# 16`
 
 ---

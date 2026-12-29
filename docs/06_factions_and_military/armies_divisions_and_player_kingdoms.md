@@ -1,7 +1,7 @@
 # АРМИИ, ПОСТОЯННЫЕ ДИВИЗИИ И КОРОЛЕВСТВА ИГРОКОВ (`SYS-ARM-001`, `SYS-POL-001`)
 
-**Связанные решения:** `ADR-0004` (`APPROVED`), `ADR-0010` (`PROPOSED`), `ADR-0011` (`PROPOSED`), `LORE-0002` (`CANON`)
-**Статус спецификации:** `SPEC_DRAFT`
+**Статус документа:** Базовый обзор *(Уточнено и расширено промышленными спецификациями [`SPEC_SYS_ARM_001`](SPEC_SYS_ARM_001_mass_divisions_and_rts_command.md), [`SPEC_SYS_POL_001`](SPEC_SYS_POL_001_polities_geometric_territory_and_alliances.md) и [`HARD_SPEC_LOGISTICS_ECOLOGY_WAR_AND_OCCUPATION`](../01_game_design/HARD_SPEC_LOGISTICS_ECOLOGY_WAR_AND_OCCUPATION.md))*.
+> **Важное правило (`ADR-0027 — УТВЕРЖДЕНО`):** В игре действует строгое правило **`1 Игрок = 1 Суверенная Держава`**. Игроков-вассалов внутри одной Державы нет — объединение друзей и совместные войны ведутся через **Альянсы Держав**.
 
 ---
 

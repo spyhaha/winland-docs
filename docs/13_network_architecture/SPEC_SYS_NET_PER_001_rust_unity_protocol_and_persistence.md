@@ -3,7 +3,7 @@
 **Идентификатор системы:** `SYS-NET-001` (Сеть и репликация) + `SYS-PER-001` (Хранение и БД)
 **Раздел Master Document:** `# 13 — Network Architecture` / `# 14 — Backend & Infrastructure`
 **Категория статуса:** `УТВЕРЖДЕНО` по стеку (`ADR-0013`, `ADR-0019`); протокол пакетов и таблиц — `ПРЕДЛОЖЕНО` как стандарт реализации для ИИ-агента на Windows.
-**Зрелость документа:** `SPEC_DRAFT` (прямое ТЗ для реализации сетевого и БД-слоя)
+**Зрелость документа:** `SPEC_APPROVED` *(Точные побайтовые коды операций `OpCode 0x0101..0x020F` и финальная поколоночная схема из **10 таблиц `PostgreSQL 17`** зафиксированы в [`HARD_SPEC_WIRE_PROTOCOL_OPCODES_AND_ERRORS.md`](HARD_SPEC_WIRE_PROTOCOL_OPCODES_AND_ERRORS.md) и [`../14_backend_and_infrastructure/HARD_SPEC_POSTGRES_SCHEMA_AND_BINARY_BLOBS.md`](../14_backend_and_infrastructure/HARD_SPEC_POSTGRES_SCHEMA_AND_BINARY_BLOBS.md) — при любых расхождениях приоритет имеют файлы `HARD_SPEC_*`!).*
 
 ---
 

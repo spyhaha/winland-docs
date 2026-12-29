@@ -17,7 +17,9 @@
 
 ---
 
-## 2. ПОЛНАЯ ПОКОЛОНОЧНАЯ СХЕМА БАЗЫ ДАННЫХ `POSTGRESQL 17` (9 ТАБЛИЦ)
+## 2. ПОЛНАЯ ПОКОЛОНОЧНАЯ СХЕМА БАЗЫ ДАННЫХ `POSTGRESQL 17` (10 ТАБЛИЦ, ВЕРСИОНИРОВАННЫЕ БЛОБЫ)
+
+> **Стандарт обратной совместимости бинарных полей (`Versioned Blob Header`):** каждый `BYTEA`-блоб в БД и в `world_save.bin` начинается с 4-байтного префикса `[blob_schema_ver: u16, element_count: u16]`, чтобы добавление новых ресурсов или слотов в будущих патчах читалось со старых сохранений без бинарной поломки!
 
 ### Таблица 1. `world_state` (Глобальный паспорт планеты — ровно 1 строка)
 | Колонка | Тип SQL | Null? | Ключ / Ограничение | Назначение |
@@ -57,6 +59,7 @@
 | `default_passage` | `SMALLINT` | `NOT NULL` | `0..3` | Закон прохода по умолчанию |
 | `default_toll_silver`| `INTEGER` | `NOT NULL` | `0..5000` | Плата за проход по умолчанию |
 | `default_tariff_pct` | `SMALLINT` | `NOT NULL` | `CHECK (0..30)` | Таможенная пошлина `%` по умолчанию |
+| `shield_until_tick` | `BIGINT` | `NOT NULL` | `DEFAULT 0` | Тик окончания **24-часового щита защиты** новой/возрождённой Державы (`0` = снят) |
 | `alliance_id` | `INTEGER` | `NULL` | `FK -> alliances`, `INDEX` | Текущий Альянс (`NULL` = вне блоков) |
 
 ### Таблица 4. `alliances_and_treaties` (Альянсы, индивидуальные законы границ и Anti-Backstab таймеры)
@@ -77,8 +80,8 @@
 | `bag_items_blob` | `BYTEA` | `NOT NULL` | `До 16 слотов × 16B` | Личная сумка Правителя (выпадает при смерти!) |
 | `skills_xp_5x4b` | `BYTEA` | `NOT NULL` | `20 байт (5 × u32)` | Опыт 5 навыков: `[Command, Combat, Stewardship, Commerce, SiegeMarch]` |
 
-### Таблица 6. `region_deltas` (Изменения природы — только для тронутых игроками регионов!)
-- `region_id (INT PK)`, `authority_epoch (BIGINT NOT NULL)`, `chopped_64chunks_4kb (BYTEA NOT NULL — 4096 байт до сжатия zstd)`, `depleted_veins_blob (BYTEA — остаток руды/камня в жилах)`.
+### Таблица 6. `region_deltas_and_roads` (Изменения природы, лесопосадки, фауна и дорожная сеть региона)
+- `region_id (INT PK)`, `authority_epoch (BIGINT NOT NULL)`, `chopped_64chunks_4kb (BYTEA NOT NULL — взрослые срубленные деревья)`, **`saplings_planted_blob (BYTEA — высаженные Лесничим саженцы с тиком созревания +2 сезона)`**, **`depleted_veins_blob (BYTEA — конечный остаток руды/камня/глины в жилах)`**, **`wildlife_herds_blob (BYTEA — текущая популяция зверей/рыбы)`**, **`roads_grid_8m_blob (BYTEA zstd — сетка грунтовых и каменных дорог 256×256)`**.
 
 ### Таблица 7. `settlements` (Города, Специализации, Склады 34 ресурсов и Модули замков)
 | Колонка | Тип SQL | Null? | Ключ / Индекс | Назначение |
@@ -94,14 +97,21 @@
 | `pop_by_job_blob` | `BYTEA` | `NOT NULL` | `12 × u16 = 24B` | Точное число живых жителей по 12 профессиям |
 | `satisfaction_pct` | `SMALLINT` | `NOT NULL` | `0..100` | Довольство населения |
 | `stocks_34_blob` | `BYTEA` | `NOT NULL` | `34 × u32 = 136B` | Авторитетный баланс всех 34 ресурсов на складах города |
-| `structures_blob` | `BYTEA` | `NOT NULL` | `N × 24B (zstd)` | Прямой массив `StructureModuleRecord[24B]` всех зданий, стен и проломов! |
+| `structures_blob` | `BYTEA` | `NOT NULL` | `N × 24B (zstd)` | Прямой массив `StructureModuleRecord[24B]` всех зданий, стен и проломов (`+last_hit_tick` в runtime для 60-сек запрета ремонта)! |
 | `garrison_doctrine_blob`| `BYTEA` | `NOT NULL` | `72 байта` | Настройки ИИ обороны 24/7 для оффлайна |
+| `occupation_until_tick`| `BIGINT` | `NOT NULL` | `DEFAULT 0` | Тик окончания 60-минутной оккупации после захвата (`-50%` выработки, запрет рекрутинга) |
+| `soil_fertility_pct` | `SMALLINT` | `NOT NULL` | `DEFAULT 100` | Текущее плодородие пашен города (`40..100%`, севооборот) |
 
-### Таблица 8. `divisions_and_vessels` (Сухопутные дивизии и Корабли флота)
-- `division_id (BIGINT PK)`, `polity_id (INT FK, INDEX)`, `division_name VARCHAR(32)`, `region_id (INT INDEX)`, `pos_x_m REAL`, `pos_y_m REAL`, `facing_millirad SMALLINT`, `formation SMALLINT`, `rank_width SMALLINT`, `morale_pct SMALLINT`, `experience_xp INT`, `active_order_blob BYTEA`, **`soldier_slots_blob BYTEA`** *(прямой массив живых и мёртвых `SoldierSlot[32B]` — до `200 × 32 = 6400 байт`)*, `battle_chronicle_jsonb JSONB`, `embarked_on_vessel_id BIGINT NULL`.
+### Таблица 8. `divisions_vessels_and_wagons` (Дивизии, Походные Обозы снабжения и Корабли)
+- `division_id (BIGINT PK)`, `polity_id (INT FK, INDEX)`, `division_name VARCHAR(32)`, `region_id (INT INDEX)`, `pos_x_m REAL`, `pos_y_m REAL`, `facing_millirad SMALLINT`, `formation SMALLINT`, `rank_width SMALLINT`, `morale_pct SMALLINT`, **`carried_rations SMALLINT`**, **`carried_ammo_permille SMALLINT`**, `experience_xp INT`, `active_order_blob BYTEA`, **`soldier_slots_blob BYTEA`** *(массив `SoldierSlot[32B]`)*, `battle_chronicle_jsonb JSONB`, `embarked_on_vessel_id BIGINT NULL`.
+- `baggage_wagons` (Походные военные обозы): `wagon_id (BIGINT PK)`, `polity_id INT`, `region_id INT`, `pos_x_m REAL`, `pos_y_m REAL`, `rations_stored SMALLINT (0..800)`, `ammo_batches_stored SMALLINT`, `home_settlement_id INT`, `auto_shuttle_pct SMALLINT`.
 - `vessels`: `vessel_id (BIGINT PK)`, `polity_id (INT FK)`, `ship_class SMALLINT (1..6)`, `region_id INT`, `pos_x_m REAL`, `pos_y_m REAL`, `hull_hp SMALLINT`, `sail_hp SMALLINT`, `cargo_34_blob BYTEA (136B)`.
 
 ### Таблица 9. `caravans_offers_and_corpses` (Торговые ордера, Караваны в пути с Escrow и Трупы с лутом)
 - `trade_offers`: `offer_id (BIGSERIAL PK)`, `settlement_id (INT FK)`, `sell_res_id SMALLINT`, `reserved_qty INT`, `available_qty INT`, `payment_mode SMALLINT`, `price_res_id SMALLINT`, `unit_price INT`, `alliance_only BOOLEAN`.
 - `active_caravans`: `caravan_id (BIGINT PK)`, `buyer_polity_id INT`, `seller_polity_id INT`, `origin_settlement_id INT`, `target_settlement_id INT`, `region_id INT`, `pos_x_m REAL`, `pos_y_m REAL`, `phase SMALLINT (0=Outbound, 1=ReturningWithGoods)`, **`escrow_silver BIGINT`**, **`cargo_34_blob BYTEA (136B)`**, `escort_division_id BIGINT NULL`.
 - `world_containers` (трупы Правителей и сундуки лагерей разбойников): `container_id (BIGINT PK)`, `region_id INT`, `pos_x_m REAL`, `pos_y_m REAL`, `items_blob BYTEA`, `expires_at_tick BIGINT`.
+
+### Таблица 10. `internal_supply_lines_and_offline_logs` (Внутренние авто-обозы Державы и дайджест оффлайн-событий)
+- `internal_supply_lines`: `line_id (SERIAL PK)`, `polity_id (INT FK)`, `origin_settlement_id INT`, `target_settlement_id INT`, `mode SMALLINT (0=Schedule, 1=Quota)`, `rules_4items_blob BYTEA`.
+- `offline_event_digest`: `log_id (BIGSERIAL PK)`, `polity_id (INT INDEX)`, `happened_at_tick BIGINT`, `event_kind SMALLINT`, `silver_delta INT`, `summary_text VARCHAR(160)`.
