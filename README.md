@@ -31,6 +31,7 @@
 - **[Державы игроков, геометрическая территория, законы границ/пошлин и Альянсы (`SYS-POL-001`)](docs/06_factions_and_military/SPEC_SYS_POL_001_polities_geometric_territory_and_alliances.md)**
 - **[Сверхмасштабируемые дивизии (100 000+ юнитов) и локальная RTS-камера (`SYS-ARM-001`)](docs/06_factions_and_military/SPEC_SYS_ARM_001_mass_divisions_and_rts_command.md)**
 - **[6-ступенчатое развитие поселения и караванная торговля (`SYS-ECO-001`)](docs/08_economy_and_crafting/SPEC_SYS_ECO_001_settlement_progression_and_trade_caravans.md)**
+- **[Полный каталог всех 34 ресурсов, рецептов кузниц/мастерских, механики караванов и Устава Альянсов (`SPEC-DATA-001`)](docs/08_economy_and_crafting/SPEC_DATA_CATALOG_001_resources_recipes_trade_and_alliances_detail.md)**
 - **[Огромное до-пороховое Дерево Технологий (6 ветвей × 4 эпохи), Типы специализации поселений и Бартер/Монета (`SYS-TEC-001`)](docs/08_economy_and_crafting/SPEC_SYS_TEC_001_technology_tree_and_settlement_specializations.md)**
 - **[Пристани, Верфи, Торговый/Транспортный/Военный Флот, Мосты и Коневодство (`SYS-NAV-001`)](docs/04_vehicles_and_transport/SPEC_SYS_NAV_001_ships_shipyards_bridges_and_cavalry_mounts.md)**
 - **[Первая минута игры, Демография, Возрождение после потери городов и 5 базовых навыков Правителя (`SYS-CHR/POP-001`)](docs/05_character_systems/SPEC_SYS_CHR_POP_001_starter_spawn_demography_exile_and_ruler_skills.md)**
