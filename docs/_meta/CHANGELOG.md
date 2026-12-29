@@ -1,5 +1,19 @@
 # ЖУРНАЛ ИЗМЕНЕНИЙ ДОКУМЕНТАЦИИ (CHANGELOG)
 
+## [v1.0.0] — 2026-12-29 — Полный комплект спецификаций (24/7 осады, Правитель, дикий PvE, сеть/БД) и токен-эффективный плейбук для `Windows + Codex + Unity 6`
+### Утверждено владельцем проекта (`УТВЕРЖДЕНО`)
+- **`ADR-0020`:** круглосуточные 24/7 осады замков с автономной обороной ИИ-гарнизоном игрока и оповещением Альянса.
+- **`ADR-0021`:** физический юнит Правителя-командира на поле боя с аурой морали и потерей носимых вещей при гибели.
+- **`ADR-0022` / `LORE-0007`:** лагеря разбойников и дикая фауна в неосвоенных землях вне границ Держав (при 0 NPC-королевств).
+- **`ADR-0023`:** целевой конвейер пошаговой токен-эффективной разработки на `Windows + Codex + Rust + Code-First Unity 6 LTS`.
+
+### Добавлено в документацию
+- [`03_combat_systems/SPEC_SYS_CMB_SIG_001_unified_combat_24x7_sieges_and_wild_pve.md`](../03_combat_systems/SPEC_SYS_CMB_SIG_001_unified_combat_24x7_sieges_and_wild_pve.md) — 24-пунктная спецификация боя, юнита Правителя, 24/7 осад и дикого PvE.
+- [`13_network_architecture/SPEC_SYS_NET_PER_001_rust_unity_protocol_and_persistence.md`](../13_network_architecture/SPEC_SYS_NET_PER_001_rust_unity_protocol_and_persistence.md) — 24-пунктная спецификация бинарного протокола `Rust ↔ Unity 6`, C-ABI моста `planet_gen.dll` и 8 таблиц `PostgreSQL`.
+- [`12_engine_architecture/SPEC_WINDOWS_RUST_UNITY6_CODE_ARCHITECTURE.md`](../12_engine_architecture/SPEC_WINDOWS_RUST_UNITY6_CODE_ARCHITECTURE.md) — архитектура кодовой базы под Windows и стандарт `Code-First Unity` (экономия до 90% токенов на сценах/UI).
+- [`23_development_roadmap/AGENTS_TEMPLATE_FOR_WINDOWS_CODEX.md`](../23_development_roadmap/AGENTS_TEMPLATE_FOR_WINDOWS_CODEX.md) — готовый `AGENTS.md` для Windows-проекта.
+- [`23_development_roadmap/AI_STEP_BY_STEP_BUILD_PLAYBOOK.md`](../23_development_roadmap/AI_STEP_BY_STEP_BUILD_PLAYBOOK.md) — очередь из **30 атомарных задач (`TASK-01 .. TASK-30`)** с маршрутизацией чтения 1–2 файлов на шаг.
+
 ## [v0.5.0] — 2026-12-29 — Утверждение технологического стека (`Rust + Unity 6 LTS`) и алгоритма геометрических территорий Держав; инициализация Git-репозитория
 ### Утверждено владельцем проекта (`УТВЕРЖДЕНО`)
 - **`ADR-0013`:** нативный `Rust Server + PostgreSQL` для всех уровней симуляции (`Tier A/B/C`) без 3D-движка на сервере.
