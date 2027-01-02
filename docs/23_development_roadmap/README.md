@@ -7,6 +7,7 @@
 4. **Этап 4 — MMO-масштабирование и Королевства игроков:** межрегиональные походы, захват поселений, казна королевств, дипломатия и полноразмерная планета.
 
 ## Документы раздела
+- [`STAGE2_PARALLEL_POLISH_AND_ASSET_TRACKS.md`](STAGE2_PARALLEL_POLISH_AND_ASSET_TRACKS.md) — **Следующая ветка разработки после `LOCAL-08` (`STAGE-2`):** два параллельных неконфликтующих сценария-чертежа для разных сессий ИИ (Поток А: доводка мира, UI *Manor Lords* и боёв *Total War* `POLISH-01..04`; Поток Б: Blender-конвейер ассетов `ART-01..09`).
 - [`FIRST_LOCAL_BUILD_GUIDE.md`](FIRST_LOCAL_BUILD_GUIDE.md) — **Спецификация Первого Изолированного Локального Билда (`v0.1-local` на `127.0.0.1`):** запуск без Docker/VPS, локальное файловое сохранение и процедурные PBR-меши с горячей заменой на 3D-ассеты.
 - [`AI_STEP_BY_STEP_BUILD_PLAYBOOK.md`](AI_STEP_BY_STEP_BUILD_PLAYBOOK.md) — **Главный пошаговый плейбук разработки для ИИ на Windows (`TASK-01 .. TASK-34`)** со строгим лимитом чтения контекста на каждый шаг.
 - [`AGENTS_TEMPLATE_FOR_WINDOWS_CODEX.md`](AGENTS_TEMPLATE_FOR_WINDOWS_CODEX.md) — **Готовый шаблон `AGENTS.md`** для корня репозитория кода на Windows (правила экономии токенов и размышлений Codex).

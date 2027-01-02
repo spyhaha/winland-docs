@@ -14,6 +14,9 @@
 - **[КОНСТИТУЦИЯ И РУКОВОДСТВО ПО ДОКУМЕНТАЦИИ (`DOCUMENTATION_STYLE_GUIDE.md`)](docs/_meta/DOCUMENTATION_STYLE_GUIDE.md)**
 - **[ЛЕНТА ЭВОЛЮЦИИ ЛОГИЧЕСКИХ СТРУКТУР ДЛЯ ИИ НА ПК (`docs/_evolution/`)](docs/_evolution/README.md)**
 - **[ПОЛНЫЙ ВИЗУАЛЬНЫЙ ЧЕРТЁЖ ВСЕХ ЭЛЕМЕНТОВ ИГРЫ (`VISUAL_BLUEPRINT`)](docs/16_graphics_and_rendering/VISUAL_BLUEPRINT_WORLD_CITIES_ARMIES_AND_EFFECTS.md)**
+- **[ВЕТКА `STAGE-2` (ПОСЛЕ `LOCAL-08`): ПАРАЛЛЕЛЬНЫЕ ПОТОКИ ДОВОДКИ ИГРЫ И BLENDER-АССЕТОВ](docs/23_development_roadmap/STAGE2_PARALLEL_POLISH_AND_ASSET_TRACKS.md)**
+- **[АРХИТЕКТУРА ИНТЕРФЕЙСА В СТИЛЕ *MANOR LORDS* (`SYS-UI-002`)](docs/18_ui_and_ux/MANOR_LORDS_UI_UX_ARCHITECTURE.md)**
+- **[АРХИТЕКТУРА ТАКТИЧЕСКИХ БОЁВ (*TOTAL WAR + MANOR LORDS*) И ЖИВОГО ПЕЙЗАЖА (`SYS-CMB-002`)](docs/03_combat_systems/TOTAL_WAR_TACTICAL_COMBAT_AND_WORLD_FEEL.md)**
 - **[КОНВЕЙЕР СОЗДАНИЯ ВСЕХ 3D-МОДЕЛЕЙ И 2D-СПРАЙТОВ ЧЕРЕЗ BLENDER (`ART-01 .. ART-09`)](docs/20_content_pipeline_and_tools/BLENDER_ASSET_PRODUCTION_PIPELINE_AND_CATALOG.md)**
 - **[ГАЙД ПЕРВОГО ИЗОЛИРОВАННОГО ЛОКАЛЬНОГО БИЛДА (`BUILD v0.1-LOCAL` на `127.0.0.1`)](docs/23_development_roadmap/FIRST_LOCAL_BUILD_GUIDE.md)**
 - **[ПОШАГОВЫЙ ПЛЕЙБУК ДЛЯ ИИ НА WINDOWS (`TASK-01 .. TASK-34`)](docs/23_development_roadmap/AI_STEP_BY_STEP_BUILD_PLAYBOOK.md)**

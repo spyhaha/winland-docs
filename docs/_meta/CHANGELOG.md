@@ -1,5 +1,12 @@
 # ЖУРНАЛ ИЗМЕНЕНИЙ ДОКУМЕНТАЦИИ (CHANGELOG)
 
+## [v1.5.0 / EVO-0003] — 2027-01-02 — Ветка `STAGE-2` после `LOCAL-08`: параллельные сценарии доводки игры (*Manor Lords UI + Total War Combat Feel*) и генерации ассетов
+### Добавлено
+- [`23_development_roadmap/STAGE2_PARALLEL_POLISH_AND_ASSET_TRACKS.md`](../23_development_roadmap/STAGE2_PARALLEL_POLISH_AND_ASSET_TRACKS.md) — архитектура разделения разработки после `LOCAL-08` на **два параллельных неконфликтующих потока для разных сессий ИИ** (`Поток А: Игра, Мир, UI и Бой POLISH-01..04` и `Поток Б: Blender-конвейер ART-01..09` со стыковкой через изолированную папку `Assets/Content/Generated/` и `asset_manifest.json`).
+- [`18_ui_and_ux/MANOR_LORDS_UI_UX_ARCHITECTURE.md`](../18_ui_and_ux/MANOR_LORDS_UI_UX_ARCHITECTURE.md) — архитектурный и визуальный чертёж интерфейса в стиле *Manor Lords* (принцип 85% чистого экрана, материальность дуба/железа/пергамента, прогрессивное раскрытие ресурсов, пространственный UI на земле и контекстные карточки зданий).
+- [`03_combat_systems/TOTAL_WAR_TACTICAL_COMBAT_AND_WORLD_FEEL.md`](../03_combat_systems/TOTAL_WAR_TACTICAL_COMBAT_AND_WORLD_FEEL.md) — архитектурный и визуальный чертёж пластики строя, давления шеренг, конного натиска, иерархии знамён/численности/морали/статусов в духе *Total War + Manor Lords* и живой структуры лесов/пейзажа поверх существующих структур игры.
+- [`_evolution/EVO-0003_stage2_manor_ui_totalwar_feel_and_parallel_tracks.md`](../_evolution/EVO-0003_stage2_manor_ui_totalwar_feel_and_parallel_tracks.md) — пакет эволюции `EVO-0003`.
+
 ## [v1.4.0 / EVO-0002] — 2027-01-02 — Полный поочерёдный конвейер создания всех 3D-моделей, VAT-анимаций и 2D-спрайтов через Blender (`ART-01 .. ART-09`)
 ### Добавлено
 - Создана глава **[`BLENDER_ASSET_PRODUCTION_PIPELINE_AND_CATALOG.md`](../20_content_pipeline_and_tools/BLENDER_ASSET_PRODUCTION_PIPELINE_AND_CATALOG.md)**: художественный стандарт `Grounded Realistic Low-Poly Medieval` (без картуна), 8 технических критериев качества (оси Unity `Y-Up`, пивоты и подземные юбки фундаментов, бюджеты полигонов и `LOD0..LOD2`, единый `PBR Master Atlas 2048×2048` на 16 средневековых материалов, маски `Vertex Color RGBA` для грязи/гербов/ветра и авто-рендер 2D PNG-спрайтов `256×256` студийной камерой Blender), а также разбивка абсолютно всех объектов игры на **9 последовательных волн производства (`ART-01 .. ART-09`)**.
