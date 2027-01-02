@@ -6,4 +6,5 @@
 - Табличные конфигураторы ресурсов, производственных рецептов, профессий жителей и шаблонов дивизий.
 
 ## Документы раздела
+- [`BLENDER_ASSET_PRODUCTION_PIPELINE_AND_CATALOG.md`](BLENDER_ASSET_PRODUCTION_PIPELINE_AND_CATALOG.md) — **Главный конвейер производства всего 3D/2D-контента игры через Blender (`ART-01 .. ART-09`):** критерии качества `Grounded Realistic Low-Poly`, бюджеты полигонов и LOD, пивоты, единый PBR-атлас с масками цветов Державы и полный поочерёдный список всех моделей, VAT-анимаций и 2D-иконок.
 - [`realistic_medieval_assets_and_preproduction_kit.md`](realistic_medieval_assets_and_preproduction_kit.md) — **Производственное руководство:** что нужно для старта разработки, выбор клиентского движка `Unity 6 LTS (URP PBR)` и конкретные источники реалистичных средневековых 3D-моделей, текстур, анимаций и звука.

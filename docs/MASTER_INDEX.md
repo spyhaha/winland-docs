@@ -1,8 +1,8 @@
 # MASTER DOCUMENT — ТЕХНИЧЕСКАЯ И ГЕЙМДИЗАЙНЕРСКАЯ ЭНЦИКЛОПЕДИЯ ПРОЕКТА
 
 **Жанр и формат:** Средневековая планетарная MMO-песочница: `Градостроение + RTS в реальном времени (Manor Lords + Kenshi)` с локальной RTS-камерой вокруг поселений и дивизий (режим от 1-го лица — опциональный модуль зрелищности боя; без FP-выживания)
-**Версия документации:** `v1.3.0 — LIVING GAME BOOK, VISUAL BLUEPRINT & PROGRESSIVE EVOLUTION`
-**Дата обновления:** `2026-12-30`
+**Версия документации:** `v1.4.0 — FULL IN-HOUSE BLENDER 3D/2D PRODUCTION PIPELINE (EVO-0002)`
+**Дата обновления:** `2027-01-02`
 **Статус фундамента:** Закреплена конституция Книги-Чертежа (`DOCUMENTATION_STYLE_GUIDE.md`): удалены все рассуждения об отвергнутых вариантах, добавлен подробный визуальный чертёж каждого элемента игры (`VISUAL_BLUEPRINT`), внедрена лента последовательной эволюции логических структур `docs/_evolution/EVO-XXXX` со свободой кодовой реализации для ИИ на ПК.
 
 ---
@@ -69,7 +69,7 @@
 
 | Раздел | Назначение | Ключевые документы | Статус |
 | :--- | :--- | :--- | :--- |
-| **[20 — Content Pipeline & Tools](20_content_pipeline_and_tools/README.md)** | Откуда брать реалистичные средневековые 3D-модели/текстуры/анимации, модульный китбашинг и чек-лист старта разработки | **[Гид по средневековым моделям и старту клиента](20_content_pipeline_and_tools/realistic_medieval_assets_and_preproduction_kit.md)** | `SPEC_DRAFT` |
+| **[20 — Content Pipeline & Tools](20_content_pipeline_and_tools/README.md)** | **Пошаговый конвейер генерации 100% моделей, VAT-анимаций и 2D-иконок в Blender (`ART-01..09`)** с жёсткими критериями реализма и оптимизации | **[Конвейер Blender 3D/2D (`ART-01..09`)](20_content_pipeline_and_tools/BLENDER_ASSET_PRODUCTION_PIPELINE_AND_CATALOG.md)** | `PRODUCTION_READY` |
 | **[21 — Live Operations](21_live_operations/README.md)** | Администрирование постоянного мира, резервирование и восстановление регионов, миграции без потери построек | [Индекс эксплуатации](21_live_operations/README.md) | `CONCEPT` |
 | **[22 — Testing & Quality](22_testing_and_quality/README.md)** | 10 стресс-сценариев готовности систем и 7 автоматических тестов согласованности состояния мира | [Критерии готовности и тесты консистентности](22_testing_and_quality/state_consistency_and_readiness_criteria.md) | `SPEC_DRAFT` |
 | **[23 — Development Roadmap](23_development_roadmap/README.md)** | **Плейбук `TASK-01..30` для Codex на Windows**, шаблон `AGENTS.md`, расчёт ресурсов сервера/ПК и МТЭ | **[Плейбук 30 шагов для ИИ](23_development_roadmap/AI_STEP_BY_STEP_BUILD_PLAYBOOK.md)**, **[Шаблон AGENTS.md](23_development_roadmap/AGENTS_TEMPLATE_FOR_WINDOWS_CODEX.md)**, [Ресурсы и сроки](23_development_roadmap/hardware_costs_timeline_and_dev_setup.md) | `PRODUCTION_READY` |
